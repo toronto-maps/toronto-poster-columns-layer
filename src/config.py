@@ -109,7 +109,13 @@ FROM_KEY = "FROMSTREET"
 # serving months-stale data, which is the worse failure because it looks
 # exactly like success. private.coffee did it with Guelph's hydrants on
 # 2026-10-09: HTTP 200, a full reply, OSM as of 2026-05-31.
+#
+# First: this machine's own Overpass (osm-extracts/overpass.py), all of Ontario,
+# current to about 21:00 UTC the day before and answering in about a second. The layer runs
+# daily or less often, so a day-old OSM costs nothing. OSM_MIN_ELEMENTS and
+# OSM_MAX_AGE_DAYS still apply, and where nothing listens the next mirror answers.
 OVERPASS_URLS = (
+    "http://127.0.0.1:12345/api/interpreter",
     "https://overpass-api.de/api/interpreter",
 )
 OVERPASS_TIMEOUT = 300
